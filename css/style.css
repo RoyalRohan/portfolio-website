@@ -3174,3 +3174,64 @@ button:disabled { opacity: .65; cursor: wait; }
     .learning-step,
     .contact-topic { transition: none !important; }
 }
+/* =========================================
+   Circular Profile Avatar
+========================================= */
+
+.about-image-container {
+    position: sticky;
+    top: 120px;
+    width: min(100%, 360px);
+    margin-inline: auto;
+}
+
+.about-image-wrapper {
+    width: 100%;
+}
+
+.image-frame {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 1 / 1;
+    margin-inline: auto;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 2px solid rgba(85, 197, 212, 0.58);
+    background: #111a23;
+    box-shadow: 0 0 0 8px rgba(85, 197, 212, 0.055);
+}
+
+.image-frame img,
+.image-frame .about-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    border: 0;
+    border-radius: 50%;
+    transition: transform 240ms ease;
+}
+
+.image-frame:hover .about-image {
+    transform: scale(1.035);
+}
+
+.image-placeholder {
+    border-radius: 50%;
+}
+
+@media (max-width: 1024px) {
+    .about-image-container {
+        position: relative;
+        top: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .image-frame img,
+    .image-frame .about-image {
+        transition: none;
+    }
+}
